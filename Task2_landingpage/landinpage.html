@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LearnWeb — Master HTML & CSS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f4f0;
+      color: #1a1a1a;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 0 40px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #533AB7;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: #666;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #533AB7; }
+
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      background: #533AB7;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 24px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: #3C3489; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 80px 80px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      background: #fff;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #EEEDFE;
+      color: #533AB7;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #533AB7;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a1a1a;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 32px;
+      max-width: 400px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: #533AB7;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover { background: #3C3489; transform: translateY(-1px); }
+
+    .btn-ghost {
+      font-size: 14px;
+      color: #533AB7;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      background: #EEEDFE;
+      border-radius: 16px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .code-block {
+      background: #26215C;
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #AFA9EC;
+      min-width: 260px;
+      line-height: 1.8;
+    }
+
+    .code-tag  { color: #EEEDFE; }
+    .code-attr { color: #5DCAA5; }
+    .code-val  { color: #FAC775; }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #f5f4f0;
+      border-top: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .stat {
+      padding: 28px 40px;
+      text-align: center;
+      border-right: 1px solid #e5e5e5;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #533AB7;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 64px 80px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      font-size: 14px;
+      color: #888;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 16px;
+      padding: 28px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(83,58,183,0.1);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.7;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps-section { background: #fff; }
+
+    .steps {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      position: relative;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .step-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #EEEDFE;
+      color: #533AB7;
+      font-size: 16px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      border: 2px solid #AFA9EC;
+    }
+
+    .step h4 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+
+    .step p {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    .step-line {
+      position: absolute;
+      top: 24px;
+      left: calc(50% + 28px);
+      right: calc(-50% + 28px);
+      height: 1px;
+      background: #e5e5e5;
+    }
+
+    /* ── CTA ── */
+    .cta-wrap { padding: 0 80px 64px; }
+
+    .cta-box {
+      background: #26215C;
+      border-radius: 20px;
+      padding: 56px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: #EEEDFE;
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      font-size: 15px;
+      color: #AFA9EC;
+      margin-bottom: 28px;
+    }
+
+    .cta-btn {
+      background: #533AB7;
+      color: #EEEDFE;
+      padding: 14px 36px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .cta-btn:hover { background: #AFA9EC; color: #26215C; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #fff;
+      border-top: 1px solid #e5e5e5;
+      padding: 24px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #533AB7;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: #888;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: #533AB7; }
+
+    .footer-copy {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 24px; }
+      .hero-visual { display: none; }
+      .features { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid #e5e5e5; }
+      .steps { flex-direction: column; gap: 24px; }
+      .step-line { display: none; }
+      section { padding: 48px 24px; }
+      .cta-wrap { padding: 0 24px 48px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px; }
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">LearnWeb</div>
+    <div class="nav-links">
+      <a href="#">Curriculum</a>
+      <a href="#">Projects</a>
+      <a href="#">Community</a>
+    </div>
+    <a href="#" class="nav-cta">Get Started</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-badge"><span></span> Beginner Friendly</div>
+      <h1>Master HTML &amp; CSS, One Page at a Time</h1>
+      <p>Build stunning landing pages from scratch. Learn layout, color theory, and design principles through hands-on projects.</p>
+      <div class="btn-group">
+        <a href="#" class="btn-primary">Start Building</a>
+        <a href="#" class="btn-ghost">View Projects →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-block">
+        <div><span class="code-tag">&lt;section</span> <span class="code-attr">class</span>=<span class="code-val">"hero"</span><span class="code-tag">&gt;</span></div>
+        <div>&nbsp;&nbsp;<span class="code-tag">&lt;h1&gt;</span>Hello World<span class="code-tag">&lt;/h1&gt;</span></div>
+        <div>&nbsp;&nbsp;<span class="code-tag">&lt;p</span> <span class="code-attr">style</span>=<span class="code-val">"color:#533AB7"</span><span class="code-tag">&gt;</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;Your journey starts here.</div>
+        <div>&nbsp;&nbsp;<span class="code-tag">&lt;/p&gt;</span></div>
+        <div><span class="code-tag">&lt;/section&gt;</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Project modules</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4k</div>
+      <div class="stat-label">Students enrolled</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">95%</div>
+      <div class="stat-label">Completion rate</div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="section-head">
+      <h2>What you'll learn</h2>
+      <p>Core skills for every web developer's toolkit</p>
+    </div>
+    <div class="features">
+      <div class="card">
+        <div class="card-icon" style="background:#E1F5EE;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="3" width="16" height="3" rx="1.5" fill="#0F6E56"/>
+            <rect x="2" y="9" width="10" height="2.5" rx="1.25" fill="#0F6E56"/>
+            <rect x="2" y="14" width="13" height="2.5" rx="1.25" fill="#0F6E56"/>
+          </svg>
+        </div>
+        <h3>Layout &amp; Structure</h3>
+        <p>Flexbox, CSS Grid, and semantic HTML to build solid, clean page structure that adapts to any screen.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#EEEDFE;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7" stroke="#533AB7" stroke-width="2"/>
+            <circle cx="10" cy="10" r="3" fill="#533AB7"/>
+          </svg>
+        </div>
+        <h3>Color Palettes</h3>
+        <p>Choose cohesive colors, use CSS variables, and create visual harmony that makes your page pop.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#FAEEDA;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="3" width="16" height="14" rx="2" stroke="#854F0B" stroke-width="2"/>
+            <line x1="8" y1="3" x2="8" y2="17" stroke="#854F0B" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>Sections &amp; Columns</h3>
+        <p>Divide content into meaningful sections with multi-column layouts, padding, and whitespace.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#FCEBEB;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 3 L17 17 H3 Z" stroke="#A32D2D" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            <line x1="10" y1="8" x2="10" y2="12" stroke="#A32D2D" stroke-width="2"/>
+            <circle cx="10" cy="14.5" r="1" fill="#A32D2D"/>
+          </svg>
+        </div>
+        <h3>Box Model</h3>
+        <p>Understand margin, padding, border, and content areas to avoid overlapping elements.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#E6F1FB;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="3" y="3" width="6" height="6" rx="1" fill="#185FA5"/>
+            <rect x="11" y="3" width="6" height="6" rx="1" fill="#185FA5"/>
+            <rect x="3" y="11" width="6" height="6" rx="1" fill="#185FA5"/>
+            <rect x="11" y="11" width="6" height="6" rx="1" fill="#185FA5"/>
+          </svg>
+        </div>
+        <h3>Headers &amp; Footers</h3>
+        <p>Build sticky navbars, hero headers, and consistent footers with links and branding.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#EAF3DE;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <polyline points="3,14 7,9 11,12 15,5 17,8" stroke="#3B6D11" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Creativity &amp; Design</h3>
+        <p>Apply alignment, spacing, and typography to produce visually impressive, user-friendly pages.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps-section">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>Three steps to your first landing page</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <h4>Learn the basics</h4>
+        <p>HTML tags, CSS properties, and the box model</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <h4>Design &amp; build</h4>
+        <p>Apply layout, color, alignment, and creativity</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <h4>Publish &amp; share</h4>
+        <p>Go live and show the world your creation</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <div class="cta-box">
+      <h2>Ready to build your first page?</h2>
+      <p>Join thousands of beginners who started their web dev journey here.</p>
+      <a href="#" class="cta-btn">Start for free</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">LearnWeb</div>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Privacy</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 LearnWeb. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
